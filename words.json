@@ -39,6 +39,14 @@
       "example": "The prologue reveals the crime; the rest of the novel explains it.",
       "near": { "preface": 0.8 },
       "opposite": ["epilogue"]
+    },
+    {
+      "word": "epilogue",
+      "part": "noun",
+      "meaning": "A closing section at the end of a story, play or poem; also, a final event that rounds off something larger.",
+      "example": "The epilogue jumps ahead twenty years to show the sisters reunited.",
+      "near": { "afterword": 0.8 },
+      "opposite": ["prologue"]
     }
   ]
 }
