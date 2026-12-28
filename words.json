@@ -55,6 +55,14 @@
       "example": "The introduction sets out the question that the rest of the essay answers.",
       "near": { "prologue": 0.8, "preface": 0.8 },
       "opposite": ["epilogue", "conclusion"]
+    },
+    {
+      "word": "conclusion",
+      "part": "noun",
+      "meaning": "The end or final part of something; also, a judgment reached by reasoning.",
+      "example": "The evidence was thin, so her conclusion surprised everyone.",
+      "near": { "epilogue": 0.75 },
+      "opposite": ["introduction", "prologue"]
     }
   ]
 }
