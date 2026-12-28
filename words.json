@@ -31,6 +31,14 @@
       "example": "The instructions were clear, so nobody needed to ask for help.",
       "near": {},
       "opposite": []
+    },
+    {
+      "word": "prologue",
+      "part": "noun",
+      "meaning": "An opening section that introduces a story, play or poem; also, an event that leads to a bigger one.",
+      "example": "The prologue reveals the crime; the rest of the novel explains it.",
+      "near": { "preface": 0.8 },
+      "opposite": ["epilogue"]
     }
   ]
 }
