@@ -47,6 +47,14 @@
       "example": "The epilogue jumps ahead twenty years to show the sisters reunited.",
       "near": { "afterword": 0.8 },
       "opposite": ["prologue"]
+    },
+    {
+      "word": "introduction",
+      "part": "noun",
+      "meaning": "An opening part that presents a subject and prepares the audience for what follows; also, the act of bringing in something new.",
+      "example": "The introduction sets out the question that the rest of the essay answers.",
+      "near": { "prologue": 0.8, "preface": 0.8 },
+      "opposite": ["epilogue", "conclusion"]
     }
   ]
 }
