@@ -1,0 +1,36 @@
+{
+  "words": [
+    {
+      "word": "convoluted",
+      "part": "adjective",
+      "meaning": "Extremely complex and hard to follow, often needlessly so.",
+      "example": "The plot was so convoluted that even the critics lost track of it.",
+      "near": { "labyrinthine": 0.9 },
+      "opposite": ["lucid", "clear"]
+    },
+    {
+      "word": "labyrinthine",
+      "part": "adjective",
+      "meaning": "Like a maze: full of twists, turns and confusing detail.",
+      "example": "She spent months working through the labyrinthine permit process.",
+      "near": {},
+      "opposite": ["lucid", "clear"]
+    },
+    {
+      "word": "lucid",
+      "part": "adjective",
+      "meaning": "Expressed clearly and easy to understand; also, thinking clearly.",
+      "example": "His lucid explanation made a difficult theorem feel obvious.",
+      "near": { "clear": 0.85 },
+      "opposite": []
+    },
+    {
+      "word": "clear",
+      "part": "adjective",
+      "meaning": "Easy to understand, see or hear, with no room for doubt.",
+      "example": "The instructions were clear, so nobody needed to ask for help.",
+      "near": {},
+      "opposite": []
+    }
+  ]
+}

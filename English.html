@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRE word map</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --paper: #f6f7f4; --ink: #1d2a2b; --soft: #526061; --rule: #cfd6d2; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; overflow: hidden; background: var(--paper); color: var(--ink);
+    font: 15px/1.5 "Segoe UI", system-ui, sans-serif; }
+  #stage, #labels { position: absolute; inset: 0; }
+  #stage { cursor: grab; }
+  #stage:active { cursor: grabbing; }
+  #stage canvas { display: block; }
+  #labels { isolation: isolate; pointer-events: none; overflow: hidden; }
+  .word { pointer-events: auto; border: 0; background: none; cursor: pointer; padding: .35em .5em;
+    font-family: Georgia, "Times New Roman", serif; line-height: 1; color: var(--tint);
+    transform: translateY(-1.1em); text-shadow: 0 0 4px var(--paper), 0 0 4px var(--paper); }
+  .word:hover, .word[aria-pressed="true"] { text-decoration: underline; text-underline-offset: .2em; }
+  button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 3px; }
+  #count { position: absolute; top: 16px; left: 20px; color: var(--soft); pointer-events: none; }
+  #card { position: absolute; left: 20px; bottom: 20px; width: min(340px, calc(100% - 40px));
+    max-height: calc(100% - 40px); overflow: auto; background: #fff; border: 1px solid var(--rule);
+    border-radius: 6px; padding: 16px 18px; }
+  #card h1 { font: 26px/1.2 Georgia, serif; margin: 0 32px 0 0; overflow-wrap: anywhere; }
+  #card p { margin: 8px 0 0; }
+  #part, #example { color: var(--soft); }
+  #example { font-family: Georgia, serif; font-style: italic; }
+  .links button { font: inherit; color: var(--ink); background: none; border: 0; padding: 4px 0;
+    margin-left: 8px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  #close { position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border: 0;
+    background: none; font-size: 22px; line-height: 1; color: var(--soft); cursor: pointer; }
+  #error { position: absolute; inset: 0; margin: auto; width: min(460px, 90%); height: fit-content;
+    background: #fff; border: 1px solid #b5482f; border-radius: 6px; padding: 16px 18px; }
+  [hidden] { display: none !important; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="stage"></div>
+<div id="labels"></div>
+<div id="count"></div>
+<section id="card" aria-live="polite" hidden>
+  <button id="close" aria-label="Close">&times;</button>
+  <h1 id="title"></h1>
+  <div id="part"></div>
+  <p id="meaning"></p>
+  <p id="example"></p>
+  <p class="links" id="near"></p>
+  <p class="links" id="opposite"></p>
+</section>
+<div id="error" role="alert" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
