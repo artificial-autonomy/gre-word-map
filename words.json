@@ -111,6 +111,14 @@
       "example": "The city grew from a trading post into an independent polity with its own laws.",
       "near": { "state": 0.8, "government": 0.75 },
       "opposite": []
+    },
+    {
+      "word": "government",
+      "part": "noun",
+      "meaning": "The group of people or system that rules a country, state or community; also, the act of ruling.",
+      "example": "The new government promised to cut taxes within a year.",
+      "near": { "polity": 0.75 },
+      "opposite": ["anarchy"]
     }
   ]
 }
