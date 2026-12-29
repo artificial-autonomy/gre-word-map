@@ -79,6 +79,22 @@
       "example": "He shrugged with indifference when they asked which film to see.",
       "near": {},
       "opposite": ["concern"]
+    },
+    {
+      "word": "sojourn",
+      "part": "noun, verb",
+      "meaning": "A temporary stay in a place; as a verb, to stay somewhere for a while.",
+      "example": "After a brief sojourn in Lisbon, she returned home to finish the novel.",
+      "near": { "temporary": 0.5 },
+      "opposite": []
+    },
+    {
+      "word": "temporary",
+      "part": "adjective",
+      "meaning": "Lasting or meant to last for only a limited time.",
+      "example": "The bridge was a temporary fix until the new one opened.",
+      "near": { "transient": 0.8, "ephemeral": 0.75 },
+      "opposite": ["permanent"]
     }
   ]
 }
