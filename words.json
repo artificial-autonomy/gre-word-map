@@ -95,6 +95,14 @@
       "example": "The bridge was a temporary fix until the new one opened.",
       "near": { "transient": 0.8, "ephemeral": 0.75 },
       "opposite": ["permanent"]
+    },
+    {
+      "word": "stay",
+      "part": "verb, noun",
+      "meaning": "To remain in a place or condition; as a noun, a period spent somewhere, or a legal order that postpones something.",
+      "example": "The judge granted a stay, so the eviction was put on hold.",
+      "near": { "sojourn": 0.85 },
+      "opposite": ["leave", "depart"]
     }
   ]
 }
