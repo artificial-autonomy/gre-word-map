@@ -175,6 +175,22 @@
       "example": "The clerk gave a curt nod and turned back to his screen.",
       "near": { "brusque": 0.9 },
       "opposite": []
+    },
+    {
+      "word": "spurious",
+      "part": "adjective",
+      "meaning": "Not genuine or true, though it may appear to be; also, based on false reasoning.",
+      "example": "The link between the two trends proved spurious: both were caused by the weather.",
+      "near": { "fallacious": 0.75, "specious": 0.8 },
+      "opposite": ["genuine", "authentic"]
+    },
+    {
+      "word": "fallacious",
+      "part": "adjective",
+      "meaning": "Based on a mistaken belief or faulty reasoning.",
+      "example": "It is fallacious to assume that whatever happened first must be the cause.",
+      "near": { "specious": 0.8 },
+      "opposite": ["valid", "sound"]
     }
   ]
 }
