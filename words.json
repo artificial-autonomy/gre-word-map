@@ -127,6 +127,14 @@
       "example": "After months alone at sea, he found it hard to rejoin society.",
       "near": { "polity": 0.7, "community": 0.85 },
       "opposite": []
+    },
+    {
+      "word": "tenet",
+      "part": "noun",
+      "meaning": "A core principle or belief, especially one held by a religion, philosophy or movement.",
+      "example": "Nonviolence was a central tenet of the movement.",
+      "near": { "principle": 0.85, "doctrine": 0.8, "dogma": 0.7 },
+      "opposite": []
     }
   ]
 }

@@ -4,7 +4,8 @@ import { CSS2DRenderer, CSS2DObject } from "three/addons/renderers/CSS2DRenderer
 import { relate, layout } from "./layout.js";
 
 const $ = (id) => document.getElementById(id);
-const TINTS = ["#a63d2f", "#0f6b74", "#6a4c93", "#8a6100", "#2f6b3a", "#a3336b", "#34568b"];
+const TINTS = ["#a63d2f", "#0f6b74", "#6a4c93", "#8a6100", "#2f6b3a", "#a3336b", "#34568b",
+  "#5b6467", "#7b4b2a", "#1769c2", "#666b00", "#8e24aa"];
 
 async function load() {
   const res = await fetch("words.json", { cache: "no-cache" });
