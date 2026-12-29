@@ -223,6 +223,30 @@
       "example": "The belligerent customer shouted at everyone in the shop.",
       "near": { "bellicose": 0.9, "war": 0.6, "pugnacious": 0.9 },
       "opposite": ["conciliatory"]
+    },
+    {
+      "word": "blithe",
+      "part": "adjective",
+      "meaning": "Casually unconcerned about something that deserves more thought; also, cheerful and carefree.",
+      "example": "He showed a blithe disregard for the safety rules.",
+      "near": { "carefree": 0.8, "indifference": 0.4 },
+      "opposite": []
+    },
+    {
+      "word": "carefree",
+      "part": "adjective",
+      "meaning": "Free from worry or responsibility.",
+      "example": "They spent a carefree summer by the lake.",
+      "near": {},
+      "opposite": ["anxious"]
+    },
+    {
+      "word": "disregard",
+      "part": "noun, verb",
+      "meaning": "A lack of attention or respect; as a verb, to ignore something or treat it as unimportant.",
+      "example": "The company's disregard for the warnings led to the accident.",
+      "near": { "indifference": 0.6 },
+      "opposite": ["heed"]
     }
   ]
 }
