@@ -103,6 +103,14 @@
       "example": "The judge granted a stay, so the eviction was put on hold.",
       "near": { "sojourn": 0.85 },
       "opposite": ["leave", "depart"]
+    },
+    {
+      "word": "polity",
+      "part": "noun",
+      "meaning": "A politically organized society, such as a state; also, its form of government.",
+      "example": "The city grew from a trading post into an independent polity with its own laws.",
+      "near": { "state": 0.8, "government": 0.75 },
+      "opposite": []
     }
   ]
 }
