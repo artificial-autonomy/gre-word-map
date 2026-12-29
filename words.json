@@ -135,6 +135,14 @@
       "example": "Nonviolence was a central tenet of the movement.",
       "near": { "principle": 0.85, "doctrine": 0.8, "dogma": 0.7 },
       "opposite": []
+    },
+    {
+      "word": "belief",
+      "part": "noun",
+      "meaning": "Something accepted as true, often without proof; also, trust or confidence in someone or something.",
+      "example": "Her belief that people are basically honest was rarely shaken.",
+      "near": { "tenet": 0.8 },
+      "opposite": ["doubt", "disbelief"]
     }
   ]
 }
