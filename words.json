@@ -191,6 +191,30 @@
       "example": "It is fallacious to assume that whatever happened first must be the cause.",
       "near": { "specious": 0.8 },
       "opposite": ["valid", "sound"]
+    },
+    {
+      "word": "bellicose",
+      "part": "adjective",
+      "meaning": "Eager to fight or start a war.",
+      "example": "The leader's bellicose speech alarmed neighbouring countries.",
+      "near": { "war": 0.7, "eager": 0.4, "belligerent": 0.9 },
+      "opposite": ["peaceable", "pacific"]
+    },
+    {
+      "word": "eager",
+      "part": "adjective",
+      "meaning": "Wanting very much to do or have something; keen.",
+      "example": "Eager to begin, she arrived an hour before the lab opened.",
+      "near": { "avid": 0.85 },
+      "opposite": ["reluctant"]
+    },
+    {
+      "word": "war",
+      "part": "noun",
+      "meaning": "Armed conflict between countries or groups; also, a sustained fight against something.",
+      "example": "The war redrew the borders of half the continent.",
+      "near": {},
+      "opposite": ["peace"]
     }
   ]
 }
