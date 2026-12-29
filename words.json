@@ -143,6 +143,14 @@
       "example": "Her belief that people are basically honest was rarely shaken.",
       "near": { "tenet": 0.8 },
       "opposite": ["doubt", "disbelief"]
+    },
+    {
+      "word": "dogma",
+      "part": "noun",
+      "meaning": "A belief or set of beliefs laid down by an authority as unquestionably true.",
+      "example": "The young scientist was mocked for challenging the dogma of her field.",
+      "near": { "tenet": 0.7, "belief": 0.6, "doctrine": 0.85 },
+      "opposite": []
     }
   ]
 }
