@@ -151,6 +151,30 @@
       "example": "The young scientist was mocked for challenging the dogma of her field.",
       "near": { "tenet": 0.7, "belief": 0.6, "doctrine": 0.85 },
       "opposite": []
+    },
+    {
+      "word": "terse",
+      "part": "adjective",
+      "meaning": "Using few words; brief and to the point, sometimes to the point of seeming unfriendly.",
+      "example": "His terse reply, a single word, ended the discussion.",
+      "near": { "curt": 0.8, "blunt": 0.5, "concise": 0.8 },
+      "opposite": ["verbose"]
+    },
+    {
+      "word": "blunt",
+      "part": "adjective, verb",
+      "meaning": "Direct and honest without trying to be polite; also, not sharp. As a verb, to weaken or dull something.",
+      "example": "Her blunt review told the author exactly what was wrong with the book.",
+      "near": { "curt": 0.65, "candid": 0.7 },
+      "opposite": ["tactful"]
+    },
+    {
+      "word": "curt",
+      "part": "adjective",
+      "meaning": "Rudely brief in speech or manner.",
+      "example": "The clerk gave a curt nod and turned back to his screen.",
+      "near": { "brusque": 0.9 },
+      "opposite": []
     }
   ]
 }
