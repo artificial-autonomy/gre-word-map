@@ -63,6 +63,22 @@
       "example": "The evidence was thin, so her conclusion surprised everyone.",
       "near": { "epilogue": 0.75 },
       "opposite": ["introduction", "prologue"]
+    },
+    {
+      "word": "apathy",
+      "part": "noun",
+      "meaning": "A lack of interest, feeling or motivation, especially about things that ought to matter.",
+      "example": "Voter apathy was so deep that barely a fifth of the town turned out.",
+      "near": { "indifference": 0.9 },
+      "opposite": ["enthusiasm", "zeal"]
+    },
+    {
+      "word": "indifference",
+      "part": "noun",
+      "meaning": "A lack of concern or preference; not caring one way or the other.",
+      "example": "He shrugged with indifference when they asked which film to see.",
+      "near": {},
+      "opposite": ["concern"]
     }
   ]
 }
