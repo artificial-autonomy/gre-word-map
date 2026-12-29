@@ -215,6 +215,14 @@
       "example": "The war redrew the borders of half the continent.",
       "near": {},
       "opposite": ["peace"]
+    },
+    {
+      "word": "belligerent",
+      "part": "adjective, noun",
+      "meaning": "Hostile and ready to fight or argue; as a noun, a country or group fighting in a war.",
+      "example": "The belligerent customer shouted at everyone in the shop.",
+      "near": { "bellicose": 0.9, "war": 0.6, "pugnacious": 0.9 },
+      "opposite": ["conciliatory"]
     }
   ]
 }
