@@ -119,6 +119,14 @@
       "example": "The new government promised to cut taxes within a year.",
       "near": { "polity": 0.75 },
       "opposite": ["anarchy"]
+    },
+    {
+      "word": "society",
+      "part": "noun",
+      "meaning": "People living together in an organized community with shared customs and laws; also, a club or association, or the company of others.",
+      "example": "After months alone at sea, he found it hard to rejoin society.",
+      "near": { "polity": 0.7, "community": 0.85 },
+      "opposite": []
     }
   ]
 }
