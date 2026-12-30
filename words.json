@@ -247,6 +247,22 @@
       "example": "The company's disregard for the warnings led to the accident.",
       "near": { "indifference": 0.6 },
       "opposite": ["heed"]
+    },
+    {
+      "word": "renounce",
+      "part": "verb",
+      "meaning": "To formally give up a claim, right or belief; also, to declare that you no longer support something.",
+      "example": "He renounced his title and moved abroad as a private citizen.",
+      "near": { "spurn": 0.6, "forsake": 0.75 },
+      "opposite": ["embrace"]
+    },
+    {
+      "word": "spurn",
+      "part": "verb",
+      "meaning": "To reject with scorn or contempt.",
+      "example": "She spurned every offer to buy the farm.",
+      "near": { "reject": 0.85 },
+      "opposite": ["embrace"]
     }
   ]
 }
