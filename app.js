@@ -1,11 +1,13 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { CSS2DRenderer, CSS2DObject } from "three/addons/renderers/CSS2DRenderer.js";
-import { relate, layout } from "./layout.js";
+import { relate, layout, toneOf, TONES } from "./layout.js?v=2";
 
 const $ = (id) => document.getElementById(id);
 const TINTS = ["#a63d2f", "#0f6b74", "#6a4c93", "#8a6100", "#2f6b3a", "#a3336b", "#34568b",
   "#5b6467", "#7b4b2a", "#1769c2", "#666b00", "#8e24aa"];
+
+const SWING = Math.PI / 6;
 
 async function load() {
   const res = await fetch("words.json", { cache: "no-cache" });
@@ -32,7 +34,12 @@ function start(words) {
   const rel = relate(words);
   const pos = layout(words, rel).map((p) => new THREE.Vector3(...p));
   const group = groups(words.length, rel.near);
-  const radius = Math.max(3, ...pos.map((p) => p.length()));
+  const top = Math.max(...pos.map((p) => p.y)) + 3;
+  // Half the size of the map, with room for the labels.
+  const size = {
+    x: Math.max(...Object.values(TONES)) + 6, y: top + 1.5,
+    z: Math.max(...pos.map((p) => Math.abs(p.z))) };
+  const SLOPE = Math.tan(THREE.MathUtils.degToRad(22.5));
   const stage = $("stage");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -47,7 +54,10 @@ function start(words) {
   controls.enableDamping = true;
   controls.enablePan = false;
   controls.autoRotate = !still;
-  controls.autoRotateSpeed = 0.7;
+  controls.autoRotateSpeed = 0.5;
+  // Never turn far enough to swap left and right.
+  controls.minAzimuthAngle = -SWING;
+  controls.maxAzimuthAngle = SWING;
   controls.addEventListener("start", () => { controls.autoRotate = false; });
 
   // Inside another page, the wheel scrolls that page until the map is clicked.
@@ -74,6 +84,15 @@ function start(words) {
     scene.add(mesh);
     return { mesh, button };
   });
+
+  for (const [tone, x] of Object.entries(TONES)) {
+    const heading = document.createElement("div");
+    heading.className = "tone";
+    heading.textContent = tone[0].toUpperCase() + tone.slice(1);
+    const label = new CSS2DObject(heading);
+    label.position.set(x, top, 0);
+    scene.add(label);
+  }
 
   const line = (link, material) => {
     const l = new THREE.Line(
@@ -115,6 +134,8 @@ function start(words) {
       $(f).textContent = words[i][f] ?? "";
       $(f).hidden = !words[i][f];
     }
+    $("part").textContent = [words[i].part, toneOf(words[i])].filter(Boolean).join(" \u00b7 ");
+    $("part").hidden = false;
     fill("near", "Close to", linked(rel.near, i));
     fill("opposite", "Opposite of", linked(rel.opposite, i));
     frame();
@@ -138,11 +159,12 @@ function start(words) {
     const beside = w > 760;
     const usedW = !card.hidden && beside ? card.offsetWidth + 20 : 0;
     const usedH = !card.hidden && !beside ? Math.min(card.offsetHeight + 20, h * 0.6) : 0;
-    const half = (Math.tan(THREE.MathUtils.degToRad(22.5)) * Math.min(w - usedW, h - usedH)) / h;
-    goal = { x: -usedW / 2, y: usedH / 2, fit: (radius * 1.25) / Math.sin(Math.atan(half)) };
+    const fit = size.z + Math.max(
+      size.x / ((SLOPE * (w - usedW)) / h), size.y / ((SLOPE * (h - usedH)) / h));
+    goal = { x: -usedW / 2, y: usedH / 2, fit };
     if (!view) {
       view = { ...goal };
-      camera.position.set(0.35, 0.3, 1).setLength(view.fit);
+      camera.position.set(0, 0.15, 1).setLength(view.fit);
     }
   }
   function ease() {
@@ -171,12 +193,20 @@ function start(words) {
 
   renderer.setAnimationLoop(() => {
     ease();
+    // Sway gently instead of spinning right round.
+    const turn = controls.getAzimuthalAngle();
+    if (Math.abs(turn) > SWING / 2) {
+      controls.autoRotateSpeed = Math.sign(turn) * Math.abs(controls.autoRotateSpeed);
+    }
     controls.update();
     const dist = camera.position.length();
+    // Text shrinks with the map on small screens and grows as you zoom in.
+    const unit = stage.clientHeight / 2 / SLOPE / dist;
+    const base = THREE.MathUtils.clamp(unit * 0.9, 11, 22);
     for (const { mesh, button } of nodes) {
       // Nearer words are larger and stronger, which makes the depth readable.
       const depth = camera.position.distanceTo(mesh.position) / dist;
-      button.style.fontSize = `${THREE.MathUtils.clamp(22 / depth, 13, 40)}px`;
+      button.style.fontSize = `${THREE.MathUtils.clamp(base / depth, 10, 40)}px`;
       const strength = THREE.MathUtils.clamp(1.75 - depth * 0.75, 0.6, 1);
       button.style.opacity = strength;
       mesh.material.opacity = strength;

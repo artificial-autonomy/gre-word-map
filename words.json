@@ -2,6 +2,7 @@
   "words": [
     {
       "word": "convoluted",
+      "tone": "negative",
       "part": "adjective",
       "meaning": "Extremely complex and hard to follow, often needlessly so.",
       "example": "The plot was so convoluted that even the critics lost track of it.",
@@ -10,6 +11,7 @@
     },
     {
       "word": "labyrinthine",
+      "tone": "negative",
       "part": "adjective",
       "meaning": "Like a maze: full of twists, turns and confusing detail.",
       "example": "She spent months working through the labyrinthine permit process.",
@@ -18,6 +20,7 @@
     },
     {
       "word": "lucid",
+      "tone": "positive",
       "part": "adjective",
       "meaning": "Expressed clearly and easy to understand; also, thinking clearly.",
       "example": "His lucid explanation made a difficult theorem feel obvious.",
@@ -26,6 +29,7 @@
     },
     {
       "word": "clear",
+      "tone": "positive",
       "part": "adjective",
       "meaning": "Easy to understand, see or hear, with no room for doubt.",
       "example": "The instructions were clear, so nobody needed to ask for help.",
@@ -34,6 +38,7 @@
     },
     {
       "word": "prologue",
+      "tone": "neutral",
       "part": "noun",
       "meaning": "An opening section that introduces a story, play or poem; also, an event that leads to a bigger one.",
       "example": "The prologue reveals the crime; the rest of the novel explains it.",
@@ -42,6 +47,7 @@
     },
     {
       "word": "epilogue",
+      "tone": "neutral",
       "part": "noun",
       "meaning": "A closing section at the end of a story, play or poem; also, a final event that rounds off something larger.",
       "example": "The epilogue jumps ahead twenty years to show the sisters reunited.",
@@ -50,6 +56,7 @@
     },
     {
       "word": "introduction",
+      "tone": "neutral",
       "part": "noun",
       "meaning": "An opening part that presents a subject and prepares the audience for what follows; also, the act of bringing in something new.",
       "example": "The introduction sets out the question that the rest of the essay answers.",
@@ -58,6 +65,7 @@
     },
     {
       "word": "conclusion",
+      "tone": "neutral",
       "part": "noun",
       "meaning": "The end or final part of something; also, a judgment reached by reasoning.",
       "example": "The evidence was thin, so her conclusion surprised everyone.",
@@ -66,6 +74,7 @@
     },
     {
       "word": "apathy",
+      "tone": "negative",
       "part": "noun",
       "meaning": "A lack of interest, feeling or motivation, especially about things that ought to matter.",
       "example": "Voter apathy was so deep that barely a fifth of the town turned out.",
@@ -74,6 +83,7 @@
     },
     {
       "word": "indifference",
+      "tone": "negative",
       "part": "noun",
       "meaning": "A lack of concern or preference; not caring one way or the other.",
       "example": "He shrugged with indifference when they asked which film to see.",
@@ -82,6 +92,7 @@
     },
     {
       "word": "sojourn",
+      "tone": "neutral",
       "part": "noun, verb",
       "meaning": "A temporary stay in a place; as a verb, to stay somewhere for a while.",
       "example": "After a brief sojourn in Lisbon, she returned home to finish the novel.",
@@ -90,6 +101,7 @@
     },
     {
       "word": "temporary",
+      "tone": "neutral",
       "part": "adjective",
       "meaning": "Lasting or meant to last for only a limited time.",
       "example": "The bridge was a temporary fix until the new one opened.",
@@ -98,6 +110,7 @@
     },
     {
       "word": "stay",
+      "tone": "neutral",
       "part": "verb, noun",
       "meaning": "To remain in a place or condition; as a noun, a period spent somewhere, or a legal order that postpones something.",
       "example": "The judge granted a stay, so the eviction was put on hold.",
@@ -106,6 +119,7 @@
     },
     {
       "word": "polity",
+      "tone": "neutral",
       "part": "noun",
       "meaning": "A politically organized society, such as a state; also, its form of government.",
       "example": "The city grew from a trading post into an independent polity with its own laws.",
@@ -114,6 +128,7 @@
     },
     {
       "word": "government",
+      "tone": "neutral",
       "part": "noun",
       "meaning": "The group of people or system that rules a country, state or community; also, the act of ruling.",
       "example": "The new government promised to cut taxes within a year.",
@@ -122,6 +137,7 @@
     },
     {
       "word": "society",
+      "tone": "neutral",
       "part": "noun",
       "meaning": "People living together in an organized community with shared customs and laws; also, a club or association, or the company of others.",
       "example": "After months alone at sea, he found it hard to rejoin society.",
@@ -130,6 +146,7 @@
     },
     {
       "word": "tenet",
+      "tone": "neutral",
       "part": "noun",
       "meaning": "A core principle or belief, especially one held by a religion, philosophy or movement.",
       "example": "Nonviolence was a central tenet of the movement.",
@@ -138,6 +155,7 @@
     },
     {
       "word": "belief",
+      "tone": "neutral",
       "part": "noun",
       "meaning": "Something accepted as true, often without proof; also, trust or confidence in someone or something.",
       "example": "Her belief that people are basically honest was rarely shaken.",
@@ -146,6 +164,7 @@
     },
     {
       "word": "dogma",
+      "tone": "negative",
       "part": "noun",
       "meaning": "A belief or set of beliefs laid down by an authority as unquestionably true.",
       "example": "The young scientist was mocked for challenging the dogma of her field.",
@@ -154,6 +173,7 @@
     },
     {
       "word": "terse",
+      "tone": "neutral",
       "part": "adjective",
       "meaning": "Using few words; brief and to the point, sometimes to the point of seeming unfriendly.",
       "example": "His terse reply, a single word, ended the discussion.",
@@ -162,6 +182,7 @@
     },
     {
       "word": "blunt",
+      "tone": "neutral",
       "part": "adjective, verb",
       "meaning": "Direct and honest without trying to be polite; also, not sharp. As a verb, to weaken or dull something.",
       "example": "Her blunt review told the author exactly what was wrong with the book.",
@@ -170,6 +191,7 @@
     },
     {
       "word": "curt",
+      "tone": "negative",
       "part": "adjective",
       "meaning": "Rudely brief in speech or manner.",
       "example": "The clerk gave a curt nod and turned back to his screen.",
@@ -178,6 +200,7 @@
     },
     {
       "word": "spurious",
+      "tone": "negative",
       "part": "adjective",
       "meaning": "Not genuine or true, though it may appear to be; also, based on false reasoning.",
       "example": "The link between the two trends proved spurious: both were caused by the weather.",
@@ -186,6 +209,7 @@
     },
     {
       "word": "fallacious",
+      "tone": "negative",
       "part": "adjective",
       "meaning": "Based on a mistaken belief or faulty reasoning.",
       "example": "It is fallacious to assume that whatever happened first must be the cause.",
@@ -194,6 +218,7 @@
     },
     {
       "word": "bellicose",
+      "tone": "negative",
       "part": "adjective",
       "meaning": "Eager to fight or start a war.",
       "example": "The leader's bellicose speech alarmed neighbouring countries.",
@@ -202,6 +227,7 @@
     },
     {
       "word": "eager",
+      "tone": "positive",
       "part": "adjective",
       "meaning": "Wanting very much to do or have something; keen.",
       "example": "Eager to begin, she arrived an hour before the lab opened.",
@@ -210,6 +236,7 @@
     },
     {
       "word": "war",
+      "tone": "negative",
       "part": "noun",
       "meaning": "Armed conflict between countries or groups; also, a sustained fight against something.",
       "example": "The war redrew the borders of half the continent.",
@@ -218,6 +245,7 @@
     },
     {
       "word": "belligerent",
+      "tone": "negative",
       "part": "adjective, noun",
       "meaning": "Hostile and ready to fight or argue; as a noun, a country or group fighting in a war.",
       "example": "The belligerent customer shouted at everyone in the shop.",
@@ -226,6 +254,7 @@
     },
     {
       "word": "blithe",
+      "tone": "negative",
       "part": "adjective",
       "meaning": "Casually unconcerned about something that deserves more thought; also, cheerful and carefree.",
       "example": "He showed a blithe disregard for the safety rules.",
@@ -234,6 +263,7 @@
     },
     {
       "word": "carefree",
+      "tone": "positive",
       "part": "adjective",
       "meaning": "Free from worry or responsibility.",
       "example": "They spent a carefree summer by the lake.",
@@ -242,6 +272,7 @@
     },
     {
       "word": "disregard",
+      "tone": "negative",
       "part": "noun, verb",
       "meaning": "A lack of attention or respect; as a verb, to ignore something or treat it as unimportant.",
       "example": "The company's disregard for the warnings led to the accident.",
@@ -250,6 +281,7 @@
     },
     {
       "word": "renounce",
+      "tone": "neutral",
       "part": "verb",
       "meaning": "To formally give up a claim, right or belief; also, to declare that you no longer support something.",
       "example": "He renounced his title and moved abroad as a private citizen.",
@@ -258,6 +290,7 @@
     },
     {
       "word": "spurn",
+      "tone": "negative",
       "part": "verb",
       "meaning": "To reject with scorn or contempt.",
       "example": "She spurned every offer to buy the farm.",

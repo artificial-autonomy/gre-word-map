@@ -1,9 +1,16 @@
 // Turns word relationships into 3D positions.
 // Every pair of words gets a target distance; the solver then finds the
-// arrangement whose real distances match those targets as closely as possible.
+// arrangement whose real distances match those targets as closely as possible,
+// while each word stays inside the left, middle or right group for its tone.
 
 const FAR = 8;        // words with no known relationship
 const OPPOSITE = 11;  // antonyms sit furthest apart
+
+// Left-to-right centre of each tone group, and the size of a group.
+export const TONES = { negative: -13, neutral: 0, positive: 13 };
+const BAND = 7;    // width
+const DEPTH = 6;   // front to back
+const PULL = 0.002;
 
 export const key = (w) => w.trim().toLowerCase();
 
@@ -61,37 +68,55 @@ function random(seed) {
   };
 }
 
-function solve(d, seed) {
+function solve(d, linked, centre, seed) {
   const n = d.length, rnd = random(seed);
-  const p = Array.from({ length: n }, () => [0, 1, 2].map(() => (rnd() - 0.5) * FAR));
+  const p = centre.map((x) => [
+    x + (rnd() - 0.5) * BAND, (rnd() - 0.5) * 2 * FAR, (rnd() - 0.5) * DEPTH]);
+  const clamp = (v, mid, half) => Math.min(mid + half, Math.max(mid - half, v));
   let stress = 0;
-  for (let step = 0; step < 300; step++) {
+  for (let step = 0; step < 400; step++) {
     stress = 0;
     for (let i = 0; i < n; i++) {
-      const sum = [0, 0, 0];
-      let total = 0;
+      // A slight pull to the middle of the group keeps the map compact.
+      const sum = [centre[i] * PULL, 0, 0];
+      let total = PULL;
       for (let j = 0; j < n; j++) {
         if (i === j) continue;
         const v = [0, 1, 2].map((c) => p[i][c] - p[j][c]);
         const len = Math.hypot(...v) || 1e-6;
+        // Unrelated words only need to be far enough apart; further is fine.
+        if (!linked[i][j] && len >= d[i][j]) continue;
         const w = 1 / d[i][j] ** 2;
         for (let c = 0; c < 3; c++) sum[c] += w * (p[j][c] + (d[i][j] * v[c]) / len);
         total += w;
         stress += w * (len - d[i][j]) ** 2;
       }
-      if (total) p[i] = sum.map((s) => s / total);
+      const q = sum.map((s) => s / total);
+      p[i] = [clamp(q[0], centre[i], BAND / 2), q[1], clamp(q[2], 0, DEPTH / 2)];
     }
   }
   return { p, stress };
 }
 
+export function toneOf(w) {
+  const tone = w.tone ?? "neutral";
+  if (!(tone in TONES))
+    throw new Error(`"${w.word}" has tone "${tone}"; use ${Object.keys(TONES).join(", ")}.`);
+  return tone;
+}
+
 export function layout(words, rel) {
   const n = words.length, d = targets(n, rel);
+  const centre = words.map((w) => TONES[toneOf(w)]);
+  const linked = d.map((row) => row.map(() => false));
+  for (const { a, b } of rel.near) linked[a][b] = linked[b][a] = true;
   let best = null;
   for (let s = 1; s <= (n < 60 ? 8 : 2); s++) {
-    const r = solve(d, s);
+    const r = solve(d, linked, centre, s);
     if (!best || r.stress < best.stress) best = r;
   }
-  const mid = [0, 1, 2].map((c) => best.p.reduce((t, q) => t + q[c], 0) / n);
-  return best.p.map((q) => q.map((v, c) => v - mid[c]));
+  // Centre the height only: left and right carry the tone.
+  const ys = best.p.map((q) => q[1]);
+  const mid = (Math.min(...ys) + Math.max(...ys)) / 2;
+  return best.p.map(([x, y, z]) => [x, y - mid, z]);
 }

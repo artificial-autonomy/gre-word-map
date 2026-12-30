@@ -1,6 +1,6 @@
 # GRE word map
 
-A 3D map of vocabulary words. Words with similar meanings sit close together, and opposites sit far apart. Drag to turn it, scroll to zoom, and click a word for its meaning.
+A 3D map of vocabulary words. Words with similar meanings sit close together, and opposites sit far apart. Negative words are on the left, neutral words in the middle and positive words on the right. Drag to turn it, scroll to zoom, and click a word for its meaning.
 
 ## Add a word
 
@@ -9,6 +9,7 @@ Edit `words.json` and add an entry, with a comma between entries:
 ```json
 {
   "word": "your word",
+  "tone": "neutral",
   "part": "adjective",
   "meaning": "What it means, in your own words.",
   "example": "A sentence that uses it.",
@@ -17,6 +18,7 @@ Edit `words.json` and add an entry, with a comma between entries:
 }
 ```
 
+- `tone` is `negative`, `neutral` or `positive`, and decides which group the word goes in. Without it, the word is neutral.
 - `near` is how close the meanings are, from just above 0 (loosely related) to 1 (nearly identical).
 - `opposite` lists antonyms.
 - Each relationship only needs to be written on one of the two words.
